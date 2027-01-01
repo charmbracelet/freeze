@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg width="1600.00" height="900.00" xmlns="http://www.w3.org/2000/svg">
+<rect width="1596.00" height="892.00" fill="#171717" stroke="#515151" stroke-width="4.00" x="2.00px" y="2.00px"/>
+<g font-family="Source Code Pro" font-size="48.00px" fill="#c4c4c4" clip-path="url(#terminalMask)">
+<text x="20.00px" y="77.60px" xml:space="preserve"><tspan xml:space="preserve" fill="#7f7f7f">  1  </tspan><tspan fill="#ff48dd">module</tspan> Main <tspan fill="#ff48dd">where</tspan></text>
+</g>
+<defs><clipPath id="terminalMask"><rect x="0.00" y="0.00" width="1596.00" height="872.00"/></clipPath></defs></svg>
