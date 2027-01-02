@@ -352,21 +352,25 @@ func main() {
 		imageWidth = terminalWidth + hMargin
 	}
 
+	terminalX := max(config.Margin[left], config.Border.Width/2)
 	if config.Border.Width > 0 {
 		svg.AddOutline(terminal, config.Border.Width, config.Border.Color)
 
 		// NOTE: necessary so that we don't clip the outline.
 		terminalHeight -= (config.Border.Width * 2)
-		terminalWidth -= (config.Border.Width * 2)
+		if autoWidth {
+			terminalWidth -= config.Border.Width * 2
+		} else {
+			// SVG centers the stroke on the rectangle. Inset each side by
+			// half the stroke to keep the outer edges at the given margins.
+			terminalX = config.Margin[left] + config.Border.Width/2
+			terminalWidth -= config.Border.Width
+		}
 	}
 
-	if config.ShowLineNumbers {
-		if autoWidth {
-			terminalWidth += config.Font.Size * 3 * scale
-			imageWidth += config.Font.Size * 3 * scale
-		} else {
-			terminalWidth -= config.Font.Size * 3
-		}
+	if autoWidth && config.ShowLineNumbers {
+		terminalWidth += config.Font.Size * 3 * scale
+		imageWidth += config.Font.Size * 3 * scale
 	}
 
 	if !autoHeight || !autoWidth {
@@ -375,7 +379,7 @@ func main() {
 			terminalWidth, terminalHeight-config.Padding[bottom])
 	}
 
-	svg.Move(terminal, max(float64(config.Margin[left]), float64(config.Border.Width)/2), max(float64(config.Margin[top]), float64(config.Border.Width)/2))
+	svg.Move(terminal, terminalX, max(config.Margin[top], config.Border.Width/2))
 	svg.SetDimensions(image, imageWidth, imageHeight)
 	svg.SetDimensions(terminal, terminalWidth, terminalHeight)
 

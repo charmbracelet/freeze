@@ -208,6 +208,15 @@ func TestFreezeConfigurations(t *testing.T) {
 			output: "dimensions-margin-line-numbers",
 		},
 		{
+			input: "test/input/artichoke.hs",
+			flags: []string{
+				"--width", "1600", "--height", "900", "--border.width", "4",
+				"--font.family", "Source Code Pro", "--font.size", "48",
+				"--lines", "1,1", "--show-line-numbers",
+			},
+			output: "dimensions-border-line-numbers",
+		},
+		{
 			input:  "test/input/artichoke.hs",
 			flags:  []string{"--padding", "50", "--width", "600", "--height", "300"},
 			output: "dimensions-padding",
